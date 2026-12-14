@@ -1,0 +1,27 @@
+# Failing fixture: the production rollout goes straight to 100%.
+# PLAYBOOK_DEVOPS_MOBILE.md §7.1: staged rollout 1% → 5% → 20% → 50% → 100%
+# with bake times and gates; anti-pattern §14 — rolling out 100% at once
+# leaves no containment, because stores cannot be rolled back. On iOS the
+# same row reads phased_release: false.
+name: mobile-release
+on:
+  push:
+    tags: ["mobile-market/v*"]
+permissions:
+  contents: read
+jobs:
+  device-lab:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Low/Mid/High pool run
+        run: scripts/device-lab gate --tiers low,mid,high
+  release:
+    runs-on: ubuntu-24.04
+    needs: [device-lab]
+    environment: mobile-release
+    env:
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - name: Submit at full rollout
+        run: fastlane android upload_to_play_store track: production rollout: "1.0" release_status: draft

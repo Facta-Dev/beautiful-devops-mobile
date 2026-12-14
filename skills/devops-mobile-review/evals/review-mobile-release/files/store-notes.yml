@@ -1,0 +1,12 @@
+store:
+  variant: market
+  android:
+    metadata:
+      edited_in_console: true
+      last_dry_run_diff: none
+    data_safety:
+      collected: []
+      note: "SDK register not consulted; the analytics SDK sends device IDs."
+  ios:
+    privacy:
+      PrivacyInfo.xcprivacy: missing

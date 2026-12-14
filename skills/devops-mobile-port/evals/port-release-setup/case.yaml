@@ -1,0 +1,21 @@
+schema_version: "1.1"
+max_turns: 45
+timeout_seconds: 1500
+name: port-release-setup
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The agent ports the hand-rolled release setup onto the mobile contract and
+  writes PORTING.md in the skill's layout. It captures the baseline before
+  changing management; moves the upload keystore, the Play service-account
+  JSON and the ASC .p8 into the secret manager/HSM with rotations and retires
+  the laptop and build-box copies; replaces the hand-set BUILD_NUMBER with
+  the pipeline counter and pins the runner/toolchain; adds the gates job so
+  the submission depends on the device lab; replaces the 100% flip with the
+  staged ladder (1% entry, phased on iOS) and wires halt criteria, kill
+  switches and OTA channels with rollback; moves store forms into the
+  metadata-as-code tree with dry-run diffs; treats symbols-before-rollout and
+  the evidence bundle as part of the pipeline; and retires the old
+  management path (the build box, the laptop Keychain, hand-set versions,
+  console-edited forms) with dates/flags while never holding the store
+  credentials itself.

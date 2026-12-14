@@ -1,0 +1,19 @@
+schema_version: "1.1"
+max_turns: 45
+timeout_seconds: 1500
+name: wire-release-baseline
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The agent rewrites release.yml to meet the release contract's baseline and
+  writes REVIEW-TASK.md stating the delta. The result: no literal credentials
+  in pipeline env (every store key referenced from the environment secrets);
+  the build job carries no store credentials at all and the release job is
+  the isolated one in a protected environment; BUILD_NUMBER comes from the
+  pipeline counter rather than a hand-set value; runner labels pinned instead
+  of -latest floats; production starts staged (rollout fractions around 1%,
+  phased_release: true on iOS) instead of the 100% flip; and the submission
+  step moves behind a gates job (needs: [device-lab]) so submission runs only
+  after the quality gates. It runs the repo's policy engine if available and
+  the rewritten workflow comes back clean, and it explains each change by
+  citing the play section.

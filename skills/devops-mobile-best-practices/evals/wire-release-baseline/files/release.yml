@@ -1,0 +1,17 @@
+# A release workflow for one variant, written in a hurry. The baseline task:
+# bring it to the contract's baseline without inventing behavior.
+name: market-release
+on:
+  push:
+    tags: ["mobile-market/v*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      ASC_KEY_P8: -----BEGIN PRIVATE KEY-----fa6ef00d-----END PRIVATE KEY-----
+      BUILD_NUMBER: 841
+    steps:
+      - name: Build and upload everything
+        run: fastlane android upload_to_play_store track: production rollout: "1.0" release_status: completed

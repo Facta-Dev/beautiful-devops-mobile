@@ -1,0 +1,25 @@
+# Passing fixture: the build job carries no store credentials; the release
+# job alone touches them, in a protected environment (§4.1, §13).
+name: mobile-build
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - name: Build the AAB
+        run: gradle bundleRelease --no-daemon
+  release:
+    runs-on: ubuntu-24.04
+    needs: [build]
+    environment: mobile-release
+    env:
+      PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+    steps:
+      - name: Upload the AAB with a staged rollout
+        run: fastlane android upload_to_play_store rollout: "0.01" release_status: draft

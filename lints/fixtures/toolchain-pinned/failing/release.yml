@@ -1,0 +1,26 @@
+# Failing fixture: a release job on a floating runner label.
+# PLAYBOOK_DEVOPS_MOBILE.md §4.1: pinned Xcode and macOS versions on the iOS
+# runners, pinned JDK/Gradle on the Linux runners; a -latest label is not a
+# pin (Appendix C pins ubuntu-24.04 / macos-26).
+name: mobile-release
+on:
+  push:
+    tags: ["mobile-market/v*"]
+permissions:
+  contents: read
+jobs:
+  device-lab:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Low/Mid/High pool run
+        run: scripts/device-lab gate --tiers low,mid,high
+  release:
+    runs-on: macos-latest
+    needs: [device-lab]
+    environment: mobile-release
+    env:
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - name: Upload to TestFlight and start the phased release
+        run: fastlane ios upload_to_testflight phased_release: true

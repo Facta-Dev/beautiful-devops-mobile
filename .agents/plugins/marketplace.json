@@ -1,0 +1,20 @@
+{
+  "name": "beautiful-devops-mobile",
+  "interface": {
+    "displayName": "Beautiful DevOps Mobile"
+  },
+  "plugins": [
+    {
+      "name": "beautiful-devops-mobile",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

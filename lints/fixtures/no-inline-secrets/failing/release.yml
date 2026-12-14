@@ -1,0 +1,26 @@
+# Failing fixture: a release job that carries the App Store Connect key as a
+# literal value. PLAYBOOK_DEVOPS_MOBILE.md §2.3: no credentials in
+# repositories, build logs or artifacts; credentials live in the environment
+# secrets and are referenced, never pasted.
+name: mobile-release
+on:
+  push:
+    tags: ["mobile-market/v*"]
+permissions:
+  contents: read
+jobs:
+  device-lab:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Low/Mid/High pool run
+        run: scripts/device-lab/gate --tiers low,mid,high
+  release:
+    runs-on: ubuntu-24.04
+    needs: [device-lab]
+    environment: mobile-release
+    env:
+      ASC_KEY_P8: -----BEGIN PRIVATE KEY-----d34adb33f-----END PRIVATE KEY-----
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - name: Upload to TestFlight and start the phased release
+        run: fastlane ios upload_to_testflight phased_release: true

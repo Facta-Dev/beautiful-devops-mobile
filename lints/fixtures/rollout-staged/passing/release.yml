@@ -1,0 +1,28 @@
+# Passing fixture: staged rollout stages with bake time and a phased iOS
+# release (§7.1, §7.2): production starts at 1% and grows with gates.
+name: mobile-release
+on:
+  push:
+    tags: ["mobile-market/v*"]
+permissions:
+  contents: read
+jobs:
+  device-lab:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Low/Mid/High pool run
+        run: scripts/device-lab gate --tiers low,mid,high
+  release:
+    runs-on: ubuntu-24.04
+    needs: [device-lab]
+    environment: mobile-release
+    env:
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - name: Upload the AAB and start the staged rollout
+        run: fastlane android upload_to_play_store track: production rollout: "0.01" release_status: draft
+      - name: Promote to the next stage
+        run: fastlane android promote_rollout fraction: "0.05"
+      - name: Submit the phased iOS release
+        run: fastlane ios deliver(submit_for_review: true, phased_release: true)

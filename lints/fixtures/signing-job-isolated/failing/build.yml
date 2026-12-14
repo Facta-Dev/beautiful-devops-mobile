@@ -1,0 +1,19 @@
+# Failing fixture: a build job that touches the Play service account outside
+# a protected environment. PLAYBOOK_DEVOPS_MOBILE.md §4.1: build jobs have no
+# store credentials; the release job is the isolated, approval-gated one
+# (§13 forbids credentials on the build runner).
+name: mobile-build
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - name: Build the AAB
+        run: gradle bundleRelease --no-daemon

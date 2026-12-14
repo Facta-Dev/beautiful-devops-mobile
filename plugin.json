@@ -1,0 +1,65 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "beautiful-devops-mobile",
+  "version": "0.1.0",
+  "description": "Build, review, and port mobile store delivery: three skills distilled from the facta mobile release playbook (staged rollout, OTA, store metadata as code), plus a policy pack that proves each rule fires.",
+  "author": {
+    "name": "Facta-Dev",
+    "url": "https://github.com/Facta-Dev"
+  },
+  "homepage": "https://facta.dev/products/beautiful",
+  "repository": "https://github.com/Facta-Dev/beautiful-devops-mobile",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "android",
+    "app-store",
+    "best-practices",
+    "code-review",
+    "devops",
+    "eas",
+    "fastlane",
+    "google-play",
+    "mobile",
+    "ota",
+    "policy",
+    "porting",
+    "react-native",
+    "rollout",
+    "signing",
+    "skill",
+    "staged-rollout"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Beautiful DevOps Mobile",
+        "shortDescription": "Ship and watch mobile releases",
+        "longDescription": "Three skills for mobile release engineers on React Native/Expo, Android, and iOS, distilled from the facta mobile delivery playbook (signing custody, store releases, staged rollout, OTA updates, store metadata as code, runbooks).\n\ndevops-mobile-best-practices guides new release work: signing keys held in a secret manager or HSM and used only by an approval-gated release job; one variant, one app record, one pipeline (Game, Market, Avatar); generated monotonic version numbers traceable to a tag and a commit; pre-submit policy lint and device-lab gates before any store submission; store metadata, privacy declarations and entitlements as code reviewed by privacy and legal owners; staged rollout with halt criteria and a containment toolbox; OTA for JS and assets only, inside store policy; and an evidence bundle per release.\n\ndevops-mobile-review reviews a release pipeline, a signing setup, store forms, a rollout config, or a diff against the same contract and returns a prioritized report. Credential custody and store-policy violations rank above everything. Every finding cites a file and line, the play rule it breaks, and the smallest fix.\n\ndevops-mobile-port moves an existing app's release setup onto the contract: manual console submissions into a release job, hand-set build numbers into pipeline-generated version numbers, laptop-held keys into the secret manager, ad hoc store forms into metadata as code, and 100% flips into staged rollouts with halting criteria, porting tests first and writing a PORTING.md.\n\nThe skills contain instructions and reference text only. They make no network calls and collect no data. A policy pack (stdlib Python rules with failing and passing fixtures) in the GitHub repository proves each machine-checkable rule fires; every rule maps one-to-one to a play section and can be ported to other CI policy engines.",
+        "developerName": "Facta-Dev",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Govern mobile store delivery, staged rollout, and OTA as code",
+          "Review release pipelines, signing custody, and store forms with cited play rules",
+          "Port a hand-rolled release pipeline onto the mobile contract",
+          "Enforce the machine-checkable rules with a proven policy pack"
+        ],
+        "websiteURL": "https://github.com/Facta-Dev/beautiful-devops-mobile",
+        "supportURL": "https://github.com/Facta-Dev/beautiful-devops-mobile/issues",
+        "privacyPolicyURL": "https://github.com/Facta-Dev/beautiful-devops-mobile/blob/main/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/Facta-Dev/beautiful-devops-mobile/blob/main/PRIVACY.md",
+        "defaultPrompt": [
+          "Review this release workflow against the store rollout gates",
+          "Port this app's manual release pipeline onto the contract",
+          "Set up staging, halt criteria, and OTA channels for this app"
+        ],
+        "brandColor": "#24486B",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "publication": {
+        "release_notes": "Initial release: three mobile release skills, the policy pack with proven rules, and the store checklist."
+      }
+    }
+  }
+}

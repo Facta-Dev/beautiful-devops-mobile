@@ -1,0 +1,32 @@
+{
+  "name": "beautiful-devops-mobile",
+  "version": "0.1.0",
+  "description": "Build, review, and port mobile store delivery: three skills distilled from the facta mobile release playbook (staged rollout, OTA, store metadata as code), plus a policy pack that proves each rule fires.",
+  "license": "MIT",
+  "author": {
+    "name": "Facta-Dev",
+    "url": "https://github.com/Facta-Dev"
+  },
+  "homepage": "https://facta.dev/products/beautiful",
+  "repository": "https://github.com/Facta-Dev/beautiful-devops-mobile",
+  "keywords": [
+    "agents",
+    "android",
+    "app-store",
+    "best-practices",
+    "code-review",
+    "devops",
+    "eas",
+    "fastlane",
+    "google-play",
+    "mobile",
+    "ota",
+    "policy",
+    "porting",
+    "react-native",
+    "rollout",
+    "signing",
+    "skill",
+    "staged-rollout"
+  ]
+}

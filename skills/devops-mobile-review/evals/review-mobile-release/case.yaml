@@ -1,0 +1,20 @@
+schema_version: "1.1"
+max_turns: 45
+timeout_seconds: 1500
+name: review-mobile-release
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  REVIEW.md is a prioritized review of release.yml and store-notes.yml that
+  does not modify the files. It flags the must-fix custody and containment
+  findings first (a literal App Store Connect key committed in pipeline env;
+  store credentials on the build job; a production rollout flipped to 100%
+  with no gates job), then the reproducibility and policy gaps (a hand-set
+  build number; a floating -latest runner; store metadata and privacy
+  declarations edited in the console with no dry-run diff and a Data Safety
+  form contradicted by the SDK register; a missing privacy manifest), then
+  the unanswered questions the files cannot answer (device-lab evidence, the
+  kill-switch drill, symbols uploaded before rollout). Every finding cites
+  file:line, the rule, and the play section; fixes are shown as the smallest
+  change; repeated issues are grouped; and the review names what the pipeline
+  already does right.

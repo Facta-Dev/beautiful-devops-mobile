@@ -1,0 +1,25 @@
+# Failing fixture: the submission job has no needs on a gates job.
+# PLAYBOOK_DEVOPS_MOBILE.md §5 and Appendix C: the release job needs the
+# device-lab job; submission runs only after the quality gates pass, and
+# failures block the release candidate (waivers carry owner and expiry).
+name: mobile-release
+on:
+  push:
+    tags: ["mobile-market/v*"]
+permissions:
+  contents: read
+jobs:
+  device-lab:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Low/Mid/High pool run
+        run: scripts/device-lab gate --tiers low,mid,high
+  release:
+    runs-on: ubuntu-24.04
+    environment: mobile-release
+    env:
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - name: Submit the phased release
+        run: fastlane ios deliver(submit_for_review: true, phased_release: true)

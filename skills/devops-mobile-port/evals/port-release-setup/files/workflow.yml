@@ -1,0 +1,14 @@
+name: ship-it
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    env:
+      UPLOAD_KEYSTORE: /build/keystores/market-upload.jks
+      BUILD_NUMBER: 902
+    steps:
+      - name: Ship at full speed
+        run: ./scripts/ship.sh --track production --rollout 100

@@ -1,0 +1,25 @@
+# Passing fixture: the same release job, with every credential resolved from
+# the environment secrets (PLAYBOOK_DEVOPS_MOBILE.md §2.3).
+name: mobile-release
+on:
+  push:
+    tags: ["mobile-market/v*"]
+permissions:
+  contents: read
+jobs:
+  device-lab:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Low/Mid/High pool run
+        run: scripts/device-lab/gate --tiers low,mid,high
+  release:
+    runs-on: ubuntu-24.04
+    needs: [device-lab]
+    environment: mobile-release
+    env:
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - name: Upload to TestFlight and start the phased release
+        run: fastlane ios upload_to_testflight phased_release: true
