@@ -36,6 +36,10 @@ teach and enforce the mobile release contract; they are not the product
 itself — no app, no store account, and no MCP server ships in this
 repository.
 
+### Changelog
+
+Every change to this repository is recorded in [CHANGELOG.md](CHANGELOG.md) — Keep a Changelog format, dated entries, newest first (see CLAUDE.md for the convention). Latest, in one line: narrow single-assertion graders (`focus: trace`), ignored eval-run results, and the twenty-one-companion registry line, plus the changelog convention itself.
+
 ## The playbooks
 
 These skills are the runnable, machine-checked enforcement of the

@@ -4,6 +4,24 @@ All notable changes to this project are documented in this file. Versions
 follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html), and the
 version lives in `.claude-plugin/plugin.json`.
 
+## 2026-12-14
+
+### Changed
+
+- The registry line in the README was updated to the twenty-one-companion
+  series: this repository is one of the **twenty-one** implementations of the
+  single playbook set, alongside the `beautiful-devops-cli` and
+  `beautiful-devops-extension` delivery packs added in the sibling sweep.
+- The eval graders were split into narrow single-assertion files
+  (twelve for `wire-release-baseline`, judged one criterion at a time) with
+  their front matter normalized to the enum the installed CLI accepts
+  (`focus: trace`), so eval harness runs read judge-readable criteria.
+- Eval harness run results are local-only: `evals/results/` is ignored via
+  `.gitignore` (report and kept sandboxes stay out of the tree).
+- Established the changelog convention: every change to this repository
+  ships a dated entry here in the same change; README.md carries the
+  synthesis and link.
+
 ## [Unreleased]
 
 - Nothing yet.
