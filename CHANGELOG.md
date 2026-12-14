@@ -21,6 +21,10 @@ version lives in `.claude-plugin/plugin.json`.
 - Established the changelog convention: every change to this repository
   ships a dated entry here in the same change; README.md carries the
   synthesis and link.
+- Evaluated 2026-12-14 with `claude plugin eval` on the Ollama workhorse
+  (`--model sonnet`, staged workspaces, with/without ablation): all three cases
+  improve with the skills over the no-plugin baseline — mean deltas +0.58 / +0.31 / +0.58
+  (best-practices / port / review).
 
 ## [Unreleased]
 

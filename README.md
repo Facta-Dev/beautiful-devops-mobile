@@ -38,7 +38,7 @@ repository.
 
 ### Changelog
 
-Every change to this repository is recorded in [CHANGELOG.md](CHANGELOG.md) — Keep a Changelog format, dated entries, newest first (see CLAUDE.md for the convention). Latest, in one line: narrow single-assertion graders (`focus: trace`), ignored eval-run results, and the twenty-one-companion registry line, plus the changelog convention itself.
+Every change to this repository is recorded in [CHANGELOG.md](CHANGELOG.md) — Keep a Changelog format, dated entries, newest first (see CLAUDE.md for the convention). Latest, in one line: narrow single-assertion graders (`focus: trace`), ignored eval-run results, and the twenty-one-companion registry line, plus the changelog convention itself. Evaluated 2026-12-14: all three eval cases score positive deltas (+0.58 / +0.31 / +0.58).
 
 ## The playbooks
 
