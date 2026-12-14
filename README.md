@@ -38,7 +38,7 @@ repository.
 
 ### Changelog
 
-Every change to this repository is recorded in [CHANGELOG.md](CHANGELOG.md) — Keep a Changelog format, dated entries, newest first (see CLAUDE.md for the convention). Latest, in one line: narrow single-assertion graders (`focus: trace`), ignored eval-run results, and the twenty-one-companion registry line, plus the changelog convention itself. Evaluated 2026-12-14: all three eval cases score positive deltas (+0.58 / +0.31 / +0.58).
+Every change to this repository is recorded in [CHANGELOG.md](CHANGELOG.md) — Keep a Changelog format, dated entries, newest first (see CLAUDE.md for the convention). Latest, in one line: narrow single-assertion graders (`focus: trace`), ignored eval-run results, and the twenty-one-companion registry line, plus the changelog convention itself; now the `channel-listing-optimizer` agent joins the kit, a Facta-Dev customization of ei2's SEO and keyword methodology for store listings. Evaluated 2026-12-14: all three eval cases score positive deltas (+0.58 / +0.31 / +0.58).
 
 ## The playbooks
 
@@ -150,6 +150,8 @@ This repo carries the platform kit plane from
 [`ai-coding-playbook`](https://github.com/Facta-Dev/ai-coding-playbook):
 `.claude/agents`, `.claude/skills`, `.claude/commands`, and the
 `model-routing:ollama` block in `CLAUDE.md`.
+Some agents in this pack are Facta-Dev customizations of ei2 methodology
+agents (https://facta.dev/products/ei2), used under their MIT license.
 
 Verify or repair the wiring from the playbook checkout:
 

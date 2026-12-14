@@ -25,6 +25,13 @@ version lives in `.claude-plugin/plugin.json`.
   (`--model sonnet`, staged workspaces, with/without ablation): all three cases
   improve with the skills over the no-plugin baseline — mean deltas +0.58 / +0.31 / +0.58
   (best-practices / port / review).
+- Added the `channel-listing-optimizer` agent (`.claude/agents/core/`): a
+  Facta-Dev customization of the ei2 `gtm-write-seo-geo-content` and
+  `gtm-research-keywords` methodology agents (MIT) — research-then-write
+  keyword and listing-copy work re-anchored to the store metadata-as-code
+  tree, with a feature-parity and no-fabrication honesty pass and a
+  severity-anchored findings list. Provenance recorded in
+  `.claude/agents/core/CREDITS.md`.
 
 ## [Unreleased]
 
