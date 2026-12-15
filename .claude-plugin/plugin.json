@@ -1,6 +1,6 @@
 {
   "name": "beautiful-devops-mobile",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Build, review, and port mobile store delivery: three skills distilled from the facta mobile release playbook (staged rollout, OTA, store metadata as code), plus a policy pack that proves each rule fires.",
   "license": "MIT",
   "author": {

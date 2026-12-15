@@ -9,7 +9,8 @@
     {
       "name": "beautiful-devops-mobile",
       "source": "./",
-      "description": "Skills that teach Claude to build, review, and port mobile store delivery, staged rollout, and OTA as code, distilled from the facta mobile release playbook, plus a policy pack that proves each rule fires."
+      "description": "Skills that teach Claude to build, review, and port mobile store delivery, staged rollout, and OTA as code, distilled from the facta mobile release playbook, plus a policy pack that proves each rule fires.",
+      "version": "0.1.1"
     }
   ]
 }
